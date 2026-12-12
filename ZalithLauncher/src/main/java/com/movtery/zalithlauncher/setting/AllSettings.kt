@@ -52,7 +52,7 @@ object AllSettings : SettingsRegistry() {
     /**
      * 全局渲染器
      */
-    val renderer = stringSetting("renderer", "")
+    val renderer = stringSetting("renderer", "opengles3")
 
     /**
      * 为渲染器插件叠加 SFPEW 兼容层
@@ -77,7 +77,7 @@ object AllSettings : SettingsRegistry() {
     /**
      * 分辨率
      */
-    val resolutionRatio = intSetting("resolutionRatio", 100, 25..300)
+    val resolutionRatio = intSetting("resolutionRatio", 75, 25..300)
 
     /**
      * 分辨率规则
