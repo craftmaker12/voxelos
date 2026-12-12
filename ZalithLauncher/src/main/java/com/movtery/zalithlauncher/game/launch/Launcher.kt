@@ -343,6 +343,11 @@ abstract class Launcher(
         val ramAllocationString = ramAllocation.toString()
         args.add("-Xms${ramAllocationString}M")
         args.add("-Xmx${ramAllocationString}M")
+        // VoxelOS Auto FPS Booster & Runtime Tag
+        args.add("-Dvoxelos.launcher=true")
+        args.add("-XX:+UseG1GC")
+        args.add("-XX:+ParallelRefProcEnabled")
+        args.add("-XX:MaxGCPauseMillis=50")
 
         args.add("-Dorg.lwjgl.openal.libname=${PathManager.DIR_NATIVE_LIB}/libopenal.so")
 
