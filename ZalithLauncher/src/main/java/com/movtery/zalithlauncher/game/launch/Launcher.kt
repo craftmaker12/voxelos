@@ -354,6 +354,10 @@ abstract class Launcher(
         args.add("-XX:+DisableExplicitGC")
         args.add("-XX:G1NewSizePercent=20")
         args.add("-XX:G1ReservePercent=20")
+        // VoxelOS Cinematic Mods & FFmpeg Compatibility (BBS, Flashback, Verity JE)
+        args.add("-Dorg.lwjgl.opengl.Display.allowSoftwareOpenGL=true")
+        args.add("-Dfml.earlyprogresswindow=false")
+        args.add("-Djdk.lang.Process.launchMechanism=FORK")
 
         args.add("-Dorg.lwjgl.openal.libname=${PathManager.DIR_NATIVE_LIB}/libopenal.so")
 
