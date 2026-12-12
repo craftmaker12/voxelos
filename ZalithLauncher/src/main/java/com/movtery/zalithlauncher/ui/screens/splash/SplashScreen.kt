@@ -1,3 +1,5 @@
+import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
@@ -151,6 +153,10 @@ private fun LoadingScreen(
                 LinearWavyProgressIndicator(
                     modifier = Modifier.width(128.dp),
                     wavelength = 32.dp
+                )
+                Text(
+                    text = "VoxelOS - نسخة معدلة غير رسمية",
+                    style = MaterialTheme.typography.labelMedium
                 )
             }
         }

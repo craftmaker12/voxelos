@@ -461,10 +461,7 @@ private fun LocalLoginOperation(
                     )
                 },
                 onConfirm = { isInvalid, name, uuid ->
-                    val nextOp = if (isInvalid) LocalLoginOperation.Alert(
-                        name,
-                        uuid
-                    ) else LocalLoginOperation.Create(name, uuid)
+                    val nextOp = LocalLoginOperation.Create(name, uuid)
                     actions.onIntent(AccountManageIntent.UpdateLocalLoginOp(nextOp))
                 },
                 openLink = actions.openLink
