@@ -1,5 +1,3 @@
-import androidx.compose.material3.Text
-import androidx.compose.material3.MaterialTheme
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
@@ -19,6 +17,9 @@ import androidx.compose.material3.MaterialTheme
  */
 
 package com.movtery.zalithlauncher.ui.screens.splash
+
+import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
