@@ -348,6 +348,8 @@ abstract class Launcher(
         args.add("-XX:+UseG1GC")
         args.add("-XX:+ParallelRefProcEnabled")
         args.add("-XX:MaxGCPauseMillis=50")
+        args.add("-XX:+UseStringDeduplication")
+        args.add("-Dfml.ignoreInvalidMinecraftCertificates=true")
 
         args.add("-Dorg.lwjgl.openal.libname=${PathManager.DIR_NATIVE_LIB}/libopenal.so")
 
