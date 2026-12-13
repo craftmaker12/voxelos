@@ -161,16 +161,11 @@ android {
     }
 
     splits {
-        val arch = projectArch.takeIf { it != "all" } ?: return@splits
         abi {
             isEnable = true
             reset()
-            when (arch) {
-                "arm" -> include("armeabi-v7a")
-                "arm64" -> include("arm64-v8a")
-                "x86" -> include("x86")
-                "x86_64" -> include("x86_64")
-            }
+            include("arm64-v8a")
+            isUniversalApk = false
         }
     }
 
