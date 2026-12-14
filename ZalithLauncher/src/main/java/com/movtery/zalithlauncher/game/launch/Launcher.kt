@@ -358,6 +358,10 @@ abstract class Launcher(
         args.add("-Dorg.lwjgl.opengl.Display.allowSoftwareOpenGL=true")
         args.add("-Dfml.earlyprogresswindow=false")
         args.add("-Djdk.lang.Process.launchMechanism=FORK")
+        // VoxelOS Built-in FFmpeg Support
+        val nativeLibDir = activity.applicationInfo.nativeLibraryDir
+        args.add("-Dffmpeg.path=$nativeLibDir/libffmpeg.so")
+        args.add("-Dvoxelos.ffmpeg.dir=$nativeLibDir")
 
         args.add("-Dorg.lwjgl.openal.libname=${PathManager.DIR_NATIVE_LIB}/libopenal.so")
 
