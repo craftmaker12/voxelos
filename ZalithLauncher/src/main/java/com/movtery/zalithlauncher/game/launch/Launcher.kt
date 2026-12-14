@@ -359,7 +359,7 @@ abstract class Launcher(
         args.add("-Dfml.earlyprogresswindow=false")
         args.add("-Djdk.lang.Process.launchMechanism=FORK")
         // VoxelOS Built-in FFmpeg Support
-        val nativeLibDir = activity.applicationInfo.nativeLibraryDir
+        val nativeLibDir = PathManager.DIR_NATIVE_LIB
         args.add("-Dffmpeg.path=$nativeLibDir/libffmpeg.so")
         args.add("-Dvoxelos.ffmpeg.dir=$nativeLibDir")
 
