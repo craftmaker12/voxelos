@@ -83,7 +83,6 @@ jobs:
           test -f "$ndk/source.properties"
           echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
 
-      - name: Build APK for ${{ matrix.arch }}
       - name: Setup FFmpeg Static ARM64
         if: matrix.arch == 'arm64'
         run: |
@@ -93,6 +92,8 @@ jobs:
           cp ffmpeg-*-arm64-static/ffmpeg ZalithLauncher/src/main/jniLibs/arm64-v8a/libffmpeg.so
           chmod +x ZalithLauncher/src/main/jniLibs/arm64-v8a/libffmpeg.so
           rm -rf ffmpeg.tar.xz ffmpeg-*-arm64-static
+
+      - name: Build APK for ${{ matrix.arch }}
         run: |
           chmod +x gradlew
           ./gradlew ZalithLauncher:assemble${{ inputs.variant }} -Darch=${{ matrix.arch }}
