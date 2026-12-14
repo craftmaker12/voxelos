@@ -156,7 +156,7 @@ private fun LoadingScreen(
                     wavelength = 32.dp
                 )
                 Text(
-                    text = "Xoxel - نسخة معدلة غير رسمية",
+                    text = "voxelos - نسخة معدلة غير رسمية",
                     style = MaterialTheme.typography.labelMedium
                 )
             }
