@@ -38,7 +38,7 @@ fun VoxelosRamMonitor() {
     ) {
         Text(
             text = ramText,
-            color = Color(0xFF00E5FF), // لون Voxelos السماوي
+            color = Color(0xFF00E5FF), // لون Xoxel السماوي
             style = MaterialTheme.typography.labelMedium
         )
     }

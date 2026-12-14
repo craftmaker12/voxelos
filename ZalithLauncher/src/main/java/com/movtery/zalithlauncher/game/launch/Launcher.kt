@@ -343,7 +343,7 @@ abstract class Launcher(
         val ramAllocationString = ramAllocation.toString()
         args.add("-Xms${ramAllocationString}M")
         args.add("-Xmx${ramAllocationString}M")
-        // VoxelOS Auto FPS Booster & Runtime Tag
+        // Xoxel Auto FPS Booster & Runtime Tag
         args.add("-Dvoxelos.launcher=true")
         args.add("-XX:+UseG1GC")
         args.add("-XX:+ParallelRefProcEnabled")
@@ -354,11 +354,11 @@ abstract class Launcher(
         args.add("-XX:+DisableExplicitGC")
         args.add("-XX:G1NewSizePercent=20")
         args.add("-XX:G1ReservePercent=20")
-        // VoxelOS Cinematic Mods & FFmpeg Compatibility (BBS, Flashback, Verity JE)
+        // Xoxel Cinematic Mods & FFmpeg Compatibility (BBS, Flashback, Verity JE)
         args.add("-Dorg.lwjgl.opengl.Display.allowSoftwareOpenGL=true")
         args.add("-Dfml.earlyprogresswindow=false")
         args.add("-Djdk.lang.Process.launchMechanism=FORK")
-        // VoxelOS Built-in FFmpeg Support
+        // Xoxel Built-in FFmpeg Support
         val nativeLibDir = PathManager.DIR_NATIVE_LIB
         args.add("-Dffmpeg.path=$nativeLibDir/libffmpeg.so")
         args.add("-Dvoxelos.ffmpeg.dir=$nativeLibDir")
