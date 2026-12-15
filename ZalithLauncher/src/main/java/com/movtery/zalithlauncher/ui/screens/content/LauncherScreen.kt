@@ -278,8 +278,8 @@ private fun ContentMenu(
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
                     VoxelOSDashboardBanner(
-                        versionName = VersionsManager.currentVersion?.getVersionName() ?: "Select Version",
-                        onPlayClick = { onLaunchGame(VersionsManager.currentVersion) }
+                        versionName = version?.getVersionName() ?: "Select Version",
+                        onPlayClick = { onLaunchGame(version) }
                     )
                     HomeGrid(
             state = gridState,
