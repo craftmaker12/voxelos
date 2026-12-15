@@ -114,6 +114,7 @@ import com.movtery.zalithlauncher.viewmodel.ScreenBackStackViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
+import androidx.compose.runtime.collectAsState
 
 private const val ContentWeight = 7f
 private const val ActionMenuWeight = 3f
