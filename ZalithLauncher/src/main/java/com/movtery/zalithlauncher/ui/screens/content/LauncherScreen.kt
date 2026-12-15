@@ -282,6 +282,7 @@ private fun ContentMenu(
                         versionName = VersionsManager.currentVersion.collectAsState().value?.getVersionName() ?: "Select Version",
                         onPlayClick = { VersionsManager.currentVersion.value?.let { onLaunchGame(it) } }
                     )
+                    VoxelOSToolsCard()
                     HomeGrid(
             state = gridState,
             isVisible = isVisible,
