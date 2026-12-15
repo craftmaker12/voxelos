@@ -276,13 +276,19 @@ private fun ContentMenu(
         LocalHomeCardVersionSettings provides onOpenVersionSettings,
         LocalServerCardQuickPlay provides onQuickPlayServer
     ) {
-        HomeGrid(
+        Column(modifier = Modifier.fillMaxSize()) {
+                    VoxelOSDashboardBanner(
+                        versionName = VersionsManager.currentVersion?.getVersionName() ?: "Select Version",
+                        onPlayClick = { onLaunchGame(VersionsManager.currentVersion) }
+                    )
+                    HomeGrid(
             state = gridState,
             isVisible = isVisible,
             modifier = modifier
                 .fillMaxSize()
                 .animated(ctx)
         )
+                }
     }
 }
 
