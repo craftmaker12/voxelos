@@ -129,34 +129,7 @@ fun VoxelOSDashboardBanner(
                 }
             }
 
-            // زر PLAY المتدرج الأخضر
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .weight(1f)
-                    .height(76.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(emeraldGradient)
-                    .clickable { VoxelSoundManager.click(context); onPlayClick() }
-                    .padding(horizontal = 12.dp)
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(
-                        text = "PLAY",
-                        color = Color(0xFF06281E),
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 1.5.sp
-                    )
-                    Text(
-                        text = versionName,
-                        color = Color(0xFF06281E).copy(alpha = 0.85f),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1
-                    )
-                }
-            }
+            
         }
         VoxelOSToolsCard()
     }
