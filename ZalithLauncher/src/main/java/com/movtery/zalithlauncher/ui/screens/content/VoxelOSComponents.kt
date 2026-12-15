@@ -157,5 +157,6 @@ fun VoxelOSDashboardBanner(
                 }
             }
         }
+        VoxelOSToolsCard()
     }
 }
