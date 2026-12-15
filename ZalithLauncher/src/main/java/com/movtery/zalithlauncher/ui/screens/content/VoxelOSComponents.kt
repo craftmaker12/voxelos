@@ -113,6 +113,7 @@ fun VoxelOSDashboardBanner(
                         onCheckedChange = { enabled ->
                             potatoModeEnabled = enabled
                             prefs.edit().putBoolean("smart_potato_mode", enabled).apply()
+                VoxelSoundManager.click(context)
                             val msg = if (enabled) {
                                 "VoxelOS: Smart Potato Mode ON (FPS Boost & Safe RAM)"
                             } else {
@@ -136,7 +137,7 @@ fun VoxelOSDashboardBanner(
                     .height(76.dp)
                     .clip(RoundedCornerShape(14.dp))
                     .background(emeraldGradient)
-                    .clickable { onPlayClick() }
+                    .clickable { VoxelSoundManager.click(context); onPlayClick() }
                     .padding(horizontal = 12.dp)
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {

@@ -116,6 +116,7 @@ fun VoxelOSToolsCard() {
 
     fun run(label: String, block: suspend () -> String) {
         if (busy) return
+        VoxelSoundManager.click(ctx)
         busy = true
         scope.launch {
             val msg = try {
