@@ -91,3 +91,14 @@ val surfaceContainerLowDark = ColorTheme(Color(0xFF241916), Color(0xFF1F1A1C), C
 val surfaceContainerDark = ColorTheme(Color(0xFF291D19), Color(0xFF241E20), Color(0xFF1E2020), Color(0xFF1C2023), Color(0xFF212017), Color(0xFF201F1F), Color(0xFF1C211B))
 val surfaceContainerHighDark = ColorTheme(Color(0xFF342723), Color(0xFF2E282A), Color(0xFF292A2A), Color(0xFF262B2D), Color(0xFF2C2A21), Color(0xFF2A2A2A), Color(0xFF272B26))
 val surfaceContainerHighestDark = ColorTheme(Color(0xFF3F322E), Color(0xFF393335), Color(0xFF333535), Color(0xFF313538), Color(0xFF37352C), Color(0xFF353434), Color(0xFF323630))
+
+// VoxelOS Brand Colors
+val VoxelEmeraldPrimary = Color(0xFF10B981)
+val VoxelEmeraldLight = Color(0xFF34D399)
+val VoxelEmeraldDark = Color(0xFF059669)
+val VoxelBackgroundDark = Color(0xFF0D1117)
+val VoxelSurfaceDark = Color(0xFF161B22)
+val VoxelSurfaceContainer = Color(0xFF1C2128)
+val VoxelSurfaceVariant = Color(0xFF21262D)
+val VoxelTextPrimary = Color(0xFFF0F6FC)
+val VoxelTextSecondary = Color(0xFF8B949E)
