@@ -1,4 +1,5 @@
 package com.movtery.zalithlauncher.ui.screens.content
+import com.movtery.zalithlauncher.ui.components.DownloadModeSettingCard
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -140,6 +141,7 @@ fun VoxelOSToolsCard() {
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Text("VoxelOS Tools", color = VxEmerald, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        DownloadModeSettingCard()
         Text(
             version?.getVersionName()?.let { "Version: $it" } ?: "Select a version first",
             color = VxText, fontSize = 13.sp
