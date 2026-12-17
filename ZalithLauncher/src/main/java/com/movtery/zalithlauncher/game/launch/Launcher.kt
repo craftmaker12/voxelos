@@ -352,7 +352,7 @@ abstract class Launcher(
         args.add("-Dfml.ignoreInvalidMinecraftCertificates=true")
         args.add("-XX:+AlwaysPreTouch")
         args.add("-XX:+DisableExplicitGC")
-        args.add("-XX:G1NewSizePercent=20")
+        args.add("-XX:+UnlockExperimentalVMOptions", "-XX:G1NewSizePercent=20")
         args.add("-XX:G1ReservePercent=20")
         // voxelos Cinematic Mods & FFmpeg Compatibility (BBS, Flashback, Verity JE)
         args.add("-Dorg.lwjgl.opengl.Display.allowSoftwareOpenGL=true")
