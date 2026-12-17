@@ -114,6 +114,12 @@ fun VoxelOSDashboardBanner(
                             potatoModeEnabled = enabled
                             prefs.edit().putBoolean("smart_potato_mode", enabled).apply()
                 VoxelSoundManager.click(context)
+                val vx = com.movtery.zalithlauncher.game.version.installed.VersionsManager.currentVersion.value
+                if (vx == null) {
+                    Toast.makeText(context, "Select a version first", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(context, voxelApplyPotato(context, vx, enabled), Toast.LENGTH_LONG).show()
+                }
                             val msg = if (enabled) {
                                 "VoxelOS: Smart Potato Mode ON (FPS Boost & Safe RAM)"
                             } else {

@@ -219,3 +219,40 @@ fun VoxelOSToolsCard() {
         ) { Text("Quick World Backup") }
     }
 }
+
+
+private const val VX_GL4ES = "8b52d82d-8f6d-4d3a-a767-dc93f8b72fc7"
+
+fun voxelApplyPotato(ctx: Context, v: Version, enabled: Boolean): String {
+    val prefs = ctx.getSharedPreferences("voxelos_prefs", Context.MODE_PRIVATE)
+    val cfg = v.getVersionConfig()
+    val key = "potato_" + v.getVersionName()
+    if (enabled) {
+        if (!prefs.contains(key + "_saved")) {
+            prefs.edit()
+                .putString(key + "_renderer", cfg.renderer)
+                .putInt(key + "_ram", cfg.ramAllocation)
+                .putString(key + "_jvm", cfg.jvmArgs)
+                .putBoolean(key + "_saved", true).apply()
+        }
+        val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
+        val mi = android.app.ActivityManager.MemoryInfo()
+        am.getMemoryInfo(mi)
+        val totalMb = (mi.totalMem / (1024 * 1024)).toInt()
+        val ram = (totalMb * 0.4).toInt().coerceIn(768, 2048)
+        cfg.renderer = VX_GL4ES
+        cfg.ramAllocation = ram
+        cfg.jvmArgs = "-XX:+UseSerialGC -Xss512k -XX:+DisableExplicitGC"
+        cfg.save()
+        return "Potato ON: GL4ES, RAM " + ram + "MB"
+    } else {
+        if (prefs.getBoolean(key + "_saved", false)) {
+            cfg.renderer = prefs.getString(key + "_renderer", "") ?: ""
+            cfg.ramAllocation = prefs.getInt(key + "_ram", -1)
+            cfg.jvmArgs = prefs.getString(key + "_jvm", "") ?: ""
+            cfg.save()
+            prefs.edit().remove(key + "_saved").apply()
+        }
+        return "Potato OFF: original settings restored"
+    }
+}
