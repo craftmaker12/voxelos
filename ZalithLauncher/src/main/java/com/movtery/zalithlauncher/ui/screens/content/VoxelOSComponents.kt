@@ -135,3 +135,13 @@ fun VoxelOSDashboardBanner(
         VoxelOSToolsCard()
     }
 }
+
+
+fun applyUltraPerformanceFix(context: android.content.Context) {
+    System.gc()
+    val nativeDir = context.applicationInfo.nativeLibraryDir
+    val gl4es = java.io.File(nativeDir, "libgl4es_114.so")
+    if (!gl4es.exists()) {
+        // تنبيه: مكتبة gl4es_114 غير موجودة، يُنصح باستخدام MobileGlues أو Holy GL4ES
+    }
+}

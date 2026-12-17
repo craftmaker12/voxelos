@@ -23,6 +23,10 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.WindowManager
@@ -332,6 +336,7 @@ class MainActivity : BaseAppCompatActivity() {
         )
 
         setContent {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             ZalithLauncherTheme(
                 backgroundViewModel = backgroundViewModel,
                 festivals = festivals
@@ -809,5 +814,6 @@ class MainActivity : BaseAppCompatActivity() {
             return true
         }
         return super.dispatchKeyEvent(event)
-    }
+        }
+}
 }
