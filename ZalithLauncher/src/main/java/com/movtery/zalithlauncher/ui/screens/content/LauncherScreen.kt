@@ -192,6 +192,8 @@ fun LauncherScreen(
             }
 
             // 内容区域
+            // VX_LTR_ROW: keep Row LTR so Spacer matches the manually-mirrored card
+            CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
             Row(modifier = Modifier.fillMaxSize()) {
                 // ActionMenu 对接到了 Start，留出空位
                 if (dockedSide == ActionMenuSide.START) {
@@ -226,6 +228,7 @@ fun LauncherScreen(
                 if (dockedSide == ActionMenuSide.END) {
                     Spacer(modifier = Modifier.weight(ActionMenuWeight))
                 }
+            }
             }
 
             val isActionMenuTaller = screenType == ScreenType.Tablet
