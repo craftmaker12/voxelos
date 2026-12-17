@@ -120,12 +120,7 @@ fun VoxelOSDashboardBanner(
                 } else {
                     Toast.makeText(context, voxelApplyPotato(context, vx, enabled), Toast.LENGTH_LONG).show()
                 }
-                            val msg = if (enabled) {
-                                "VoxelOS: Smart Potato Mode ON (FPS Boost & Safe RAM)"
-                            } else {
-                                "VoxelOS: Standard Graphics Mode"
-                            }
-                            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                            
                         },
                         colors = SwitchDefaults.colors(
                             checkedThumbColor = Color(0xFF06281E),
